@@ -1,0 +1,122 @@
+@use '../../styles/variables' as *;
+
+.footer {
+  background: $color-footer-bg;
+  padding: 88px 0 0;
+
+  &__container {
+    max-width: $page-width;
+    margin: 0 auto;
+    padding: 0 337px;
+
+    @media (max-width: 1919px) {
+      padding: 0 clamp(24px, 5vw, 337px);
+    }
+
+    @media (max-width: $bp-tablet) {
+      padding: 0 24px;
+    }
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    @media (max-width: $bp-tablet) {
+      flex-direction: column;
+      gap: 32px;
+      align-items: flex-start;
+    }
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__logo-icon {
+    width: 65px;
+    height: 65px;
+    color: $color-white;
+
+    @media (max-width: $bp-mobile) {
+      width: 48px;
+      height: 48px;
+    }
+  }
+
+  &__logo-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: $color-white;
+    line-height: 130%;
+    letter-spacing: 0px;
+
+    @media (max-width: $bp-mobile) {
+      font-size: 22px;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    gap: 70px;
+
+    @media (max-width: $bp-desktop) {
+      gap: 40px;
+    }
+
+    @media (max-width: $bp-tablet) {
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: $bp-mobile) {
+      flex-direction: column;
+      gap: 20px;
+    }
+  }
+
+  &__link {
+    color: $color-footer-text;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 27px;
+    transition: color 0.3s;
+
+    &:hover {
+      color: $color-white;
+    }
+
+    @media (max-width: $bp-tablet) {
+      font-size: 15px;
+    }
+  }
+
+  &__divider {
+    height: 1px;
+    background: $color-divider;
+    margin-top: 90px;
+
+    @media (max-width: $bp-tablet) {
+      margin-top: 40px;
+    }
+  }
+
+  &__bottom {
+    padding: 56px 0 81px;
+
+    @media (max-width: $bp-tablet) {
+      padding: 30px 0 40px;
+    }
+  }
+
+  &__copyright {
+    font-size: 16px;
+    color: $color-footer-muted;
+    line-height: 25px;
+  }
+}

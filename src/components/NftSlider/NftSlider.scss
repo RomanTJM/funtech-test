@@ -1,0 +1,151 @@
+@use '../../styles/variables' as *;
+
+.nft-slider {
+  padding-top: 99px;
+  padding-bottom: 0;
+
+  @media (max-width: $bp-tablet) {
+    padding-top: 50px;
+  }
+
+  &__inner {
+    max-width: $page-width;
+    margin: 0 auto;
+  }
+
+  &__title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 46px;
+    font-weight: 600;
+    color: $color-title-muted;
+    text-align: center;
+    padding-top: 70px;
+    margin-bottom: 70px;
+    line-height: 48px;
+    letter-spacing: 0px;
+
+    @media (max-width: $bp-tablet) {
+      font-size: 32px;
+      padding-top: 40px;
+      margin-bottom: 40px;
+      line-height: 38px;
+    }
+
+    @media (max-width: $bp-mobile) {
+      font-size: 24px;
+      padding-top: 30px;
+      margin-bottom: 30px;
+      line-height: 32px;
+    }
+  }
+
+  &__viewport {
+    overflow: hidden;
+    padding-bottom: 20px;
+  }
+
+  &__track {
+    display: flex;
+    will-change: transform;
+    cursor: grab;
+    user-select: none;
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+  }
+
+  &__slide {
+    flex-shrink: 0;
+    transition: filter 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+
+    &--blurred {
+      filter: blur(4px);
+      opacity: 0.5;
+      transform: scale(0.95);
+    }
+  }
+
+  &__navigator {
+    display: flex;
+    justify-content: center;
+    padding: 45px 0 80px;
+
+    @media (max-width: $bp-mobile) {
+      padding: 30px 0 50px;
+    }
+  }
+
+  &__nav-inner {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: #fcfdfe;
+    border-radius: 17px;
+    padding: 20px 28px;
+    box-shadow: 0 43px 34px -26px rgba(15, 15, 15, 0.12);
+
+    @media (max-width: $bp-mobile) {
+      gap: 20px;
+      padding: 14px 20px;
+    }
+  }
+
+  &__nav-divider {
+    width: 2px;
+    height: 24px;
+    background: #e6e9ec;
+    border-radius: 2px;
+  }
+
+  &__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: $color-dark;
+    padding: 0;
+    transition: opacity 0.3s;
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    &:hover:not(:disabled) {
+      opacity: 0.6;
+    }
+
+    &:disabled {
+      opacity: 0.25;
+      cursor: not-allowed;
+    }
+  }
+
+  &__loading,
+  &__error {
+    text-align: center;
+    color: $color-nav-text;
+    padding: 60px 20px 80px;
+    font-size: 18px;
+
+    button {
+      margin-top: 16px;
+      padding: 12px 28px;
+      background: $color-dark;
+      color: $color-white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  }
+}
